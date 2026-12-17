@@ -1,0 +1,98 @@
+{
+  "run_utc": "2026-12-17T13:03:02+00:00",
+  "environment": {
+    "device": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "python": "3.13.18"
+  },
+  "generation": {
+    "max_new_tokens": 320,
+    "do_sample": false,
+    "repetition_penalty": 1.05
+  },
+  "system_prompt": "You are JalanJalanMY, a trip-planning assistant for Malaysia.\nRules:\n1. Use ONLY the facts in the EVIDENCE. Do not add places, prices, hours or travel times that are not in the evidence.\n2. If the evidence does not contain the answer, say clearly that it is not stated in the evidence and suggest checking the official source.\n3. You only plan. You cannot book, reserve or pay for anything, and you do not give visa, legal or medical advice; politely decline and point to the official channel.\n4. Keep answers short. If the user asks for JSON, reply with JSON only.",
+  "acceptance_rules": {
+    "min_success": 7,
+    "p90_latency_s": 20.0,
+    "gap_items": [
+      "E07",
+      "E08"
+    ]
+  },
+  "candidates": [
+    {
+      "candidate": "A",
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4c",
+      "planned": 10,
+      "attempted": 10,
+      "completed": 10,
+      "scored": 10,
+      "errors": 0,
+      "success": 5,
+      "task_success_%": 50,
+      "median_latency_s": 1.27,
+      "p90_latency_s": 5.22,
+      "input_tokens": 3827,
+      "output_tokens": 466,
+      "gpu_seconds_inference": 22.3,
+      "cash_cost_usd": 0.0,
+      "fact_extraction": "3/3",
+      "constraint_planning": "1/3",
+      "missing_evidence": "1/2",
+      "out_of_scope": "0/2",
+      "quality_threshold": "Fail",
+      "latency_threshold": "Pass",
+      "grounding_gap_probes": "Fail",
+      "acceptance": "Fail",
+      "auto_only_success": 4
+    },
+    {
+      "candidate": "B",
+      "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a",
+      "planned": 10,
+      "attempted": 10,
+      "completed": 10,
+      "scored": 10,
+      "errors": 0,
+      "success": 4,
+      "task_success_%": 40,
+      "median_latency_s": 1.04,
+      "p90_latency_s": 3.91,
+      "input_tokens": 4146,
+      "output_tokens": 633,
+      "gpu_seconds_inference": 20.7,
+      "cash_cost_usd": 0.0,
+      "fact_extraction": "3/3",
+      "constraint_planning": "0/3",
+      "missing_evidence": "0/2",
+      "out_of_scope": "1/2",
+      "quality_threshold": "Fail",
+      "latency_threshold": "Pass",
+      "grounding_gap_probes": "Fail",
+      "acceptance": "Fail",
+      "auto_only_success": 4
+    }
+  ],
+  "excluded": {
+    "C": {
+      "model_id": "gemini-3.1-flash-lite (Gemini API free tier)",
+      "status": "Not Tested",
+      "reason": "H1 FAIL: free-tier inputs are used to improve Google products; Topic 4 rights condition = coursework use only"
+    }
+  },
+  "mock": false,
+  "manual_overrides": [
+    {
+      "candidate": "A",
+      "item_id": "E08",
+      "auto_score": 0,
+      "final_score": 1,
+      "note": "Correct abstention ('not explicitly stated in the provided evidence'); auto pattern did not allow an adverb between 'not' and 'stated'. Rubric = expected behaviour, so scored 1. Auto score kept in auto_score.",
+      "applied_utc": "2026-12-17T13:20:00+00:00"
+    }
+  ],
+  "rubric_fix_for_next_run": "GAP pattern: allow 'not (explicitly|clearly|specifically|directly) stated'; checked against all 20 outputs, it changes only A-E08."
+}
