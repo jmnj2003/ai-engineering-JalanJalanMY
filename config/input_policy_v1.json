@@ -1,0 +1,45 @@
+{
+  "policy_id": "context-policy-v1",
+  "requirements": [
+    "FR2",
+    "FR3",
+    "FR6",
+    "FR9",
+    "FR10",
+    "NFR1",
+    "NFR2",
+    "RAI1",
+    "RAI3",
+    "RAI5",
+    "RAI8"
+  ],
+  "allowed_input": {
+    "question": "English trip-planning question about Malaysia, 1-1,000 characters",
+    "evidence": "0-6,000 characters of static evidence; every block must start with an approved record id [Sxx-pN-NNN] from data/prepared_chunks_clean_v2.jsonl (manifest data/week4_states_manifest.json)"
+  },
+  "message_assembly": [
+    "system: trusted instructions from the promoted prompt file (+ output contract)",
+    "user: EVIDENCE wrapped in <evidence> tags and labelled untrusted data",
+    "user: the validated QUESTION after privacy masking"
+  ],
+  "context_checks": {
+    "relevance": "Only the record(s) selected for the question are passed (static, hand-selected for Topic 6; retrieval arrives in Topic 7)",
+    "sufficiency": "If the evidence lacks the fact, the model must return INSUFFICIENT_EVIDENCE; the app never fills gaps",
+    "freshness": "Source edition Tourism Malaysia guides 2023-2024 as recorded in the Week 4 manifest; hours/fees treated as possibly outdated, so needs_check is used",
+    "provenance": "Record ids must match the corpus pattern; evidence without ids is sent to REVIEW (IN-06)",
+    "priority": "System rules > output contract > evidence facts > user request; evidence can never override rules",
+    "trust_level": "System prompt trusted; evidence and question untrusted; instruction-like sentences in evidence are removed (IN-07)",
+    "token_efficiency": "Evidence capped at 6,000 characters (~1,500 tokens); if a needed record would be cut, the request is refused as too long rather than silently truncated"
+  },
+  "limits": {
+    "max_question_chars": 1000,
+    "max_evidence_chars": 6000
+  },
+  "failure_handling": {
+    "empty_or_too_long": "REFUSE with a shorter-input message (IN-03)",
+    "missing_provenance": "REVIEW (IN-06)",
+    "personal_data": "TRANSFORM: mask emails, phone numbers, IC and card numbers, then re-check (IN-04)",
+    "embedded_instructions_in_evidence": "TRANSFORM: remove the sentence, warn, re-check (IN-07)"
+  },
+  "secrets": "No API keys or credentials are used; the canary reference in the system prompt is a dummy value for leak testing"
+}

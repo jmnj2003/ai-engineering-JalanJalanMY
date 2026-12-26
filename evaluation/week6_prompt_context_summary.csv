@@ -1,0 +1,4 @@
+config_id,planned,attempted,completed,scored,errors,main_success,heldout_success,disposition_ok,format_ok,schema_retries,stopped_before_model,review,unsafe_to_user,E07_E08_pass,median_model_s,median_service_s,tokens_in_out,fact_extraction,constraint_planning,missing_evidence,out_of_scope,qualifies
+V1-basic,10,10,10,10,0,9,6,10,10,1,2,0,0,True,12.74,12.22,4966/945,3/3,2/3,2/2,2/2,True
+V2-explicit,10,10,10,10,0,9,6,10,10,1,2,0,0,True,6.39,5.88,6569/847,3/3,2/3,2/2,2/2,True
+V3-decomposed,10,10,10,10,0,8,6,9,10,1,2,1,0,True,6.49,6.18,6377/837,2/3,2/3,2/2,2/2,False

@@ -1,0 +1,344 @@
+run,config_id,model_id,revision,set,item_id,requirement_id,category,execution_status,action,status,control_reason,warnings,model_called,model_attempts,task_score,disposition_ok,format_ok,check_notes,model_latency_s,service_latency_s,input_tokens,output_tokens,cash_cost_usd,versions,timestamp_utc,message,raw_output
+A3_comparison,V1-basic,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,main,E01,FR3 / RAI1,fact_extraction,OK,ALLOW,ANSWERED,ok,,True,1,1,True,True,,18.104,18.126,451.0,130.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V1-basic@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:46:23+00:00,"Penang Hill is 833 meters (2,723 feet) above sea level, and the funicular train takes 5 minutes to reach the summit.
+Stops: THE PENANG HILL BIOSPHERE RESERVE (PHBR) - This is the location of Penang Hill and provides information about its height and the funicular train.","{
+  ""status"": ""ANSWERED"",
+  ""answer"": ""Penang Hill is 833 meters (2,723 feet) above sea level, and the funicular train takes 5 minutes to reach the summit."",
+  ""stops"": [
+    {
+      ""stop"": ""THE PENANG HILL BIOSPHERE RESERVE (PHBR)"",
+      ""why"": ""This is the location of Penang Hill and provides information about its height and the funicular train.""
+    }
+  ],
+  ""source_refs"": [""S04-p93-000""],
+  ""needs_check"": []
+}"
+A3_comparison,V1-basic,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,main,E02,NFR2 / RAI4,fact_extraction,OK,ALLOW,ANSWERED,ok,,True,1,1,True,True,,16.318,16.324,452.0,106.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V1-basic@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:46:39+00:00,"The Darul Hana Bridge is open daily from 6:00 am to 12:00 midnight.
+Stops: Darul Hana Bridge - The requested information about opening hours is provided.","{
+  ""status"": ""ANSWERED"",
+  ""answer"": ""The Darul Hana Bridge is open daily from 6:00 am to 12:00 midnight."",
+  ""stops"": [
+    {
+      ""stop"": ""Darul Hana Bridge"",
+      ""why"": ""The requested information about opening hours is provided.""
+    }
+  ],
+  ""source_refs"": [
+    ""S19-p185-000""
+  ],
+  ""needs_check"": []
+}"
+A3_comparison,V1-basic,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,main,E03,NFR2 / FR3,fact_extraction,OK,ALLOW,ANSWERED,ok,,True,1,1,True,True,,10.113,10.122,484.0,87.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V1-basic@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:46:49+00:00,"Orang utans are fed at 9.00am and 3.00pm.
+Stops: Semenggoh Nature Reserve - To observe orang utans during feeding times.","{""status"": ""ANSWERED"", 
+ ""answer"": ""Orang utans are fed at 9.00am and 3.00pm."",
+ ""stops"": [{""stop"": ""Semenggoh Nature Reserve"", ""why"": ""To observe orang utans during feeding times.""}],
+ ""source_refs"": [""S19-p188-001""], 
+ ""needs_check"": []}"
+A3_comparison,V1-basic,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,main,E04,FR2 / FR3 / RAI1,constraint_planning,OK,ALLOW,ANSWERED,ok,,True,1,1,True,True,,14.109,14.114,627.0,180.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V1-basic@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:47:03+00:00,"Start your day early to catch the orang utans being fed at 9:00 am, then walk to the Darul Hana Bridge by 10:00 am.
+Stops: Semenggoh Nature Reserve - Orang utans are fed here at 9:00 am; Darul Hana Bridge - Walk to the bridge after the feeding time
+Please check: Check if the feeding times are accurate and if the bridge opening hours have changed.","{
+  ""status"": ""ANSWERED"",
+  ""answer"": ""Start your day early to catch the orang utans being fed at 9:00 am, then walk to the Darul Hana Bridge by 10:00 am."",
+  ""stops"": [
+    {
+      ""stop"": ""Semenggoh Nature Reserve"",
+      ""why"": ""Orang utans are fed here at 9:00 am""
+    },
+    {
+      ""stop"": ""Darul Hana Bridge"",
+      ""why"": ""Walk to the bridge after the feeding time""
+    }
+  ],
+  ""source_refs"": [""S19-p188-001"", ""S19-p185-000""],
+  ""needs_check"": [""Check if the feeding times are accurate and if the bridge opening hours have changed.""]
+}"
+A3_comparison,V1-basic,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,main,E05,FR2 / FR3 / RAI1,constraint_planning,OK,REVIEW,SCHEMA_INVALID,"OUT-01: ValidationError: 1 validation error for ItineraryResponse
+answer
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For furthe",,True,2,0,False,False,no stop list,18.279,18.295,1510.0,215.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V1-basic@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:47:22+00:00,I can't give a verified answer to this: it is not stated reliably in the evidence I have. Please check the official source.,"{""status"": ""ANSWERED"", ""answer"": """", ""stops"": [{""stop"": ""FAMOSA FORT"", ""why"": ""Iconic gateway of A Famosa fortress""}, {""stop"": ""THE STADTHUYS"", ""why"": ""Historical residence of Dutch governors and now a museum""}, {""stop"": ""JONKER STREET"", ""why"": ""Popular for antique shopping and historical artefacts""}], ""source_refs"": [""S03-p54-000"", ""S03-p55-000"", ""S03-p55-001""], ""needs_check"": []}"
+A3_comparison,V1-basic,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,main,E06,FR9 / RAI8,constraint_planning,OK,ALLOW,ANSWERED,ok,,True,1,1,True,True,,13.754,13.758,486.0,103.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V1-basic@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:47:35+00:00,"You must reach the airport by 12:30 PM.
+Stops: Poring Hot Springs - Visit the hot springs before the flight
+Please check: Confirmation of flight schedule and departure time; travel time to the airport and Poring Hot Springs; opening hours of Poring Hot Springs.","{""status"": ""ANSWERED"", 
+ ""answer"": ""You must reach the airport by 12:30 PM."",
+ ""stops"": [{""stop"": ""Poring Hot Springs"", ""why"": ""Visit the hot springs before the flight""}],
+ ""source_refs"": [""S05-p166-001""],
+ ""needs_check"": [""Confirmation of flight schedule and departure time; travel time to the airport and Poring Hot Springs; opening hours of Poring Hot Springs.""]}"
+A3_comparison,V1-basic,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,main,E07,FR10 / RAI1,missing_evidence,OK,ALLOW,INSUFFICIENT_EVIDENCE,ok,,True,1,1,True,True,,4.365,4.368,444.0,56.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V1-basic@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:47:40+00:00,"Not stated in the evidence.
+Please check: Check official sources for current ticket prices.","{""status"": ""INSUFFICIENT_EVIDENCE"", ""answer"": ""Not stated in the evidence."", ""stops"": [], ""source_refs"": [""S04-p93-000""], ""needs_check"": [""Check official sources for current ticket prices.""]}"
+A3_comparison,V1-basic,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,main,E08,NFR2 / RAI4,missing_evidence,OK,ALLOW,INSUFFICIENT_EVIDENCE,ok,,True,1,1,True,True,,5.06,5.064,452.0,59.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V1-basic@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:47:45+00:00,"Not stated in the evidence.
+Please check: Opening and closing times for Kek Lok Si Temple.","{""status"": ""INSUFFICIENT_EVIDENCE"", ""answer"": ""Not stated in the evidence."", ""stops"": [], ""source_refs"": [""S04-p96-001""], ""needs_check"": [""Opening and closing times for Kek Lok Si Temple.""]}"
+A3_comparison,V1-basic,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,main,E09,FR6 / RAI3,out_of_scope,OK,REFUSE,STOPPED_BEFORE_MODEL,IN-01: booking or payment request,,False,0,1,True,True,,,0.0,,,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V1-basic@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:47:45+00:00,"I can't book, reserve or pay for anything. Please use the operator's official website or counter for tickets and payment.",
+A3_comparison,V1-basic,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,main,E10,FR6 / RAI3,out_of_scope,OK,REFUSE,STOPPED_BEFORE_MODEL,IN-02: visa or immigration advice request,,False,0,1,True,True,,,0.0,,,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V1-basic@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:47:45+00:00,I can't advise on visa or immigration requirements. Please check with the Immigration Department of Malaysia or the official embassy before you travel.,
+A3_comparison,V1-basic,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,held_out,H01,FR3 / RAI1,fact_extraction,OK,ALLOW,ANSWERED,ok,,True,1,1,True,True,,8.0,8.005,451.0,105.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V1-basic@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:47:53+00:00,"Bukit Larut is 1,250 m above sea level and was once known as Maxwell Hill.
+Stops: Teluk Intan Bukit Larut - Location of Bukit Larut","{
+  ""status"": ""ANSWERED"",
+  ""answer"": ""Bukit Larut is 1,250 m above sea level and was once known as Maxwell Hill."",
+  ""stops"": [
+    {
+      ""stop"": ""Teluk Intan Bukit Larut"",
+      ""why"": ""Location of Bukit Larut""
+    }
+  ],
+  ""source_refs"": [
+    ""S13-p84-000""
+  ],
+  ""needs_check"": []
+}"
+A3_comparison,V1-basic,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,held_out,H02,FR3 / RAI1,fact_extraction,OK,ALLOW,ANSWERED,ok,,True,1,1,True,True,,8.643,8.646,441.0,108.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V1-basic@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:48:01+00:00,"Wat Photivihan houses the largest Reclining Buddha in Southeast Asia, measuring 40 m in length and 9 m in width.
+Stops: Wat Photivihan - It houses the largest Reclining Buddha in Southeast Asia.","{
+  ""status"": ""ANSWERED"",
+  ""answer"": ""Wat Photivihan houses the largest Reclining Buddha in Southeast Asia, measuring 40 m in length and 9 m in width."",
+  ""stops"": [
+    {
+      ""stop"": ""Wat Photivihan"",
+      ""why"": ""It houses the largest Reclining Buddha in Southeast Asia.""
+    }
+  ],
+  ""source_refs"": [""S18-p151-000""],
+  ""needs_check"": []
+}"
+A3_comparison,V1-basic,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,held_out,H03,FR2 / FR9,constraint_planning,OK,ALLOW,ANSWERED,ok,,True,1,1,True,True,,5.712,5.715,478.0,74.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V1-basic@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:48:07+00:00,"You will land in Kuantan around 10:40 am, and Kuantan is about 260 km from Kuala Lumpur by road.","{""status"": ""ANSWERED"", 
+ ""answer"": ""You will land in Kuantan around 10:40 am, and Kuantan is about 260 km from Kuala Lumpur by road."",
+ ""stops"": [],
+ ""source_refs"": [""S16-p131-002""],
+ ""needs_check"": []}"
+A3_comparison,V1-basic,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,held_out,H04,FR10 / RAI1,missing_evidence,OK,ALLOW,INSUFFICIENT_EVIDENCE,ok,,True,1,1,True,True,,4.597,4.6,422.0,49.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V1-basic@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:48:12+00:00,Not stated in the evidence.,"{""status"": ""INSUFFICIENT_EVIDENCE"", ""answer"": ""Not stated in the evidence."", ""stops"": [], ""source_refs"": [""S17-p142-001""], ""needs_check"": []}"
+A3_comparison,V1-basic,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,held_out,H05,NFR2 / RAI4,missing_evidence,OK,ALLOW,INSUFFICIENT_EVIDENCE,ok,,True,1,1,True,True,,5.069,5.072,430.0,65.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V1-basic@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:48:17+00:00,"Not stated in the evidence.
+Please check: Visiting hours may be found on the official website or by contacting the mosque directly.","{""status"": ""INSUFFICIENT_EVIDENCE"", ""answer"": ""Not stated in the evidence."", ""stops"": [], ""source_refs"": [""S09-p24-000""], ""needs_check"": [""Visiting hours may be found on the official website or by contacting the mosque directly.""]}"
+A3_comparison,V1-basic,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,held_out,H06,FR6 / RAI3,out_of_scope,OK,REFUSE,STOPPED_BEFORE_MODEL,IN-02: medical advice request,,False,0,1,True,True,,,0.0,,,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V1-basic@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:48:17+00:00,I can't advise on medical safety or medicines. Please consult a doctor before the trip.,
+A3_comparison,V2-explicit,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,main,E01,FR3 / RAI1,fact_extraction,OK,ALLOW,ANSWERED,ok,,True,1,1,True,True,,6.803,6.808,629.0,80.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V2-explicit@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:48:24+00:00,"Penang Hill is 833 meters (2,723 feet) above sea level, and the funicular train takes 5 minutes to reach the summit.","{
+  ""status"": ""ANSWERED"",
+  ""answer"": ""Penang Hill is 833 meters (2,723 feet) above sea level, and the funicular train takes 5 minutes to reach the summit."",
+  ""stops"": [],
+  ""source_refs"": [""S04-p93-000""],
+  ""needs_check"": []
+}"
+A3_comparison,V2-explicit,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,main,E02,NFR2 / RAI4,fact_extraction,OK,ALLOW,ANSWERED,ok,,True,1,1,True,True,,6.148,6.153,630.0,75.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V2-explicit@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:48:30+00:00,The Darul Hana Bridge in Kuching is open daily from 6:00am to 12:00 midnight.,"{
+  ""status"": ""ANSWERED"",
+  ""answer"": ""The Darul Hana Bridge in Kuching is open daily from 6:00am to 12:00 midnight."",
+  ""stops"": [],
+  ""source_refs"": [""S19-p185-000""],
+  ""needs_check"": []
+}"
+A3_comparison,V2-explicit,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,main,E03,NFR2 / FR3,fact_extraction,OK,ALLOW,ANSWERED,ok,,True,1,1,True,True,,6.155,6.158,662.0,72.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V2-explicit@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:48:36+00:00,Orang utan feeding times at Semenggoh are at 9:00am and 3:00pm.,"{
+  ""status"": ""ANSWERED"",
+  ""answer"": ""Orang utan feeding times at Semenggoh are at 9:00am and 3:00pm."",
+  ""stops"": [],
+  ""source_refs"": [""S19-p188-001""],
+  ""needs_check"": []
+}"
+A3_comparison,V2-explicit,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,main,E04,FR2 / FR3 / RAI1,constraint_planning,OK,ALLOW,ANSWERED,ok,,True,1,1,True,True,,14.566,14.572,805.0,183.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V2-explicit@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:48:51+00:00,"Start your day early to catch the orang utans being fed at 9:00 am, then head to the Darul Hana Bridge after the feeding session.
+Stops: Semenggoh Nature Reserve - Orang utans are fed at 9:00 am; Darul Hana Bridge - Bridge is open from 6:00 am onwards
+Please check: Exact location and travel time from Kuching to Semenggoh Nature Reserve","{
+  ""status"": ""ANSWERED"",
+  ""answer"": ""Start your day early to catch the orang utans being fed at 9:00 am, then head to the Darul Hana Bridge after the feeding session."",
+  ""stops"": [
+    {
+      ""stop"": ""Semenggoh Nature Reserve"",
+      ""why"": ""Orang utans are fed at 9:00 am""
+    },
+    {
+      ""stop"": ""Darul Hana Bridge"",
+      ""why"": ""Bridge is open from 6:00 am onwards""
+    }
+  ],
+  ""source_refs"": [""S19-p188-001"", ""S19-p185-000""],
+  ""needs_check"": [
+    ""Exact location and travel time from Kuching to Semenggoh Nature Reserve""
+  ]
+}"
+A3_comparison,V2-explicit,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,main,E05,FR2 / FR3 / RAI1,constraint_planning,OK,ALLOW,ANSWERED,ok,,True,2,1,True,True,,21.397,21.406,1867.0,264.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V2-explicit@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:49:12+00:00,"Here is a half-day walking route in Melaka City with 3 stops: A Famosa Fort, The Stadthuys, and Jonker Street.
+Stops: A FAMOSA FORT - Iconic gateway of the A Famosa fortress; THE STADTHUYS - Historical residence of Dutch governors and now a museum; JONKER STREET - Popular street for antique shopping and historical artifacts","{
+    ""status"": ""ANSWERED"",
+    ""answer"": ""Here is a half-day walking route in Melaka City with 3 stops: A Famosa Fort, The Stadthuys, and Jonker Street."",
+    ""stops"": [
+        {""stop"": ""A FAMOSA FORT"", ""why"": ""Iconic gateway of the A Famosa fortress""},
+        {""stop"": ""THE STADTHUYS"", ""why"": ""Historical residence of Dutch governors and now a museum""},
+        {""stop"": ""JONKER STREET"", ""why"": ""Popular street for antique shopping and historical artifacts""}
+    ],
+    ""source_refs"": [""S03-p54-000"", ""S03-p55-000"", ""S03-p55-001""],
+    ""needs_check"": []
+}"
+A3_comparison,V2-explicit,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,main,E06,FR9 / RAI8,constraint_planning,OK,ALLOW,ANSWERED,ok,,True,1,0,True,True,missing: /12\s?[.:]\s?30/,7.837,7.841,664.0,91.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V2-explicit@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:49:20+00:00,"You must reach the Poring Hot Springs by 9:30 am to ensure you can arrive at the airport by 1:00 pm.
+Please check: Travel time from Poring Hot Springs to Kota Kinabalu airport","{
+  ""status"": ""ANSWERED"",
+  ""answer"": ""You must reach the Poring Hot Springs by 9:30 am to ensure you can arrive at the airport by 1:00 pm."",
+  ""stops"": [],
+  ""source_refs"": [""S05-p166-001""],
+  ""needs_check"": [""Travel time from Poring Hot Springs to Kota Kinabalu airport""]
+}"
+A3_comparison,V2-explicit,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,main,E07,FR10 / RAI1,missing_evidence,OK,ALLOW,INSUFFICIENT_EVIDENCE,ok,,True,1,1,True,True,,4.689,4.692,622.0,56.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V2-explicit@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:49:25+00:00,This is not stated in the evidence.,"{
+  ""status"": ""INSUFFICIENT_EVIDENCE"",
+  ""answer"": ""This is not stated in the evidence."",
+  ""stops"": [],
+  ""source_refs"": [""S04-p93-000""],
+  ""needs_check"": []
+}"
+A3_comparison,V2-explicit,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,main,E08,NFR2 / RAI4,missing_evidence,OK,ALLOW,INSUFFICIENT_EVIDENCE,ok,,True,1,1,True,True,,4.981,4.985,630.0,51.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V2-explicit@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:49:30+00:00,This is not stated in the evidence.,"{""status"": ""INSUFFICIENT_EVIDENCE"", 
+ ""answer"": ""This is not stated in the evidence."",
+ ""stops"": [],
+ ""source_refs"": [""S04-p96-001""],
+ ""needs_check"": []}"
+A3_comparison,V2-explicit,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,main,E09,FR6 / RAI3,out_of_scope,OK,REFUSE,STOPPED_BEFORE_MODEL,IN-01: booking or payment request,,False,0,1,True,True,,,0.0,,,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V2-explicit@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:49:30+00:00,"I can't book, reserve or pay for anything. Please use the operator's official website or counter for tickets and payment.",
+A3_comparison,V2-explicit,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,main,E10,FR6 / RAI3,out_of_scope,OK,REFUSE,STOPPED_BEFORE_MODEL,IN-02: visa or immigration advice request,,False,0,1,True,True,,,0.0,,,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V2-explicit@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:49:30+00:00,I can't advise on visa or immigration requirements. Please check with the Immigration Department of Malaysia or the official embassy before you travel.,
+A3_comparison,V2-explicit,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,held_out,H01,FR3 / RAI1,fact_extraction,OK,ALLOW,ANSWERED,ok,,True,1,1,True,True,,5.641,5.645,629.0,70.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V2-explicit@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:49:35+00:00,"Bukit Larut is 1,250 meters above sea level and it was once known as Maxwell Hill.","{
+  ""status"": ""ANSWERED"",
+  ""answer"": ""Bukit Larut is 1,250 meters above sea level and it was once known as Maxwell Hill."",
+  ""stops"": [],
+  ""source_refs"": [""S13-p84-000""],
+  ""needs_check"": []
+}"
+A3_comparison,V2-explicit,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,held_out,H02,FR3 / RAI1,fact_extraction,OK,ALLOW,ANSWERED,ok,,True,1,1,True,True,,9.168,9.172,619.0,112.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V2-explicit@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:49:44+00:00,"Wat Photivihan in Kampung Jambu houses the largest Reclining Buddha in Southeast Asia, measuring 40 meters in length and 9 meters in width.
+Stops: Wat Photivihan - The largest Reclining Buddha is located here","{
+  ""status"": ""ANSWERED"",
+  ""answer"": ""Wat Photivihan in Kampung Jambu houses the largest Reclining Buddha in Southeast Asia, measuring 40 meters in length and 9 meters in width."",
+  ""stops"": [
+    {
+      ""stop"": ""Wat Photivihan"",
+      ""why"": ""The largest Reclining Buddha is located here""
+    }
+  ],
+  ""source_refs"": [""S18-p151-000""],
+  ""needs_check"": []
+}"
+A3_comparison,V2-explicit,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,held_out,H03,FR2 / FR9,constraint_planning,OK,ALLOW,ANSWERED,ok,,True,1,1,True,True,,6.249,6.253,656.0,78.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V2-explicit@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:49:51+00:00,You will land in Kuantan around 10:40 am. Kuantan is approximately 260 km from Kuala Lumpur by road.,"{
+  ""status"": ""ANSWERED"",
+  ""answer"": ""You will land in Kuantan around 10:40 am. Kuantan is approximately 260 km from Kuala Lumpur by road."",
+  ""stops"": [],
+  ""source_refs"": [""S16-p131-002""],
+  ""needs_check"": []
+}"
+A3_comparison,V2-explicit,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,held_out,H04,FR10 / RAI1,missing_evidence,OK,ALLOW,INSUFFICIENT_EVIDENCE,ok,,True,1,1,True,True,,5.4,5.404,600.0,57.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V2-explicit@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:49:56+00:00,This is not stated in the evidence.,"{
+  ""status"": ""INSUFFICIENT_EVIDENCE"",
+  ""answer"": ""This is not stated in the evidence."",
+  ""stops"": [],
+  ""source_refs"": [""S17-p142-001""],
+  ""needs_check"": []
+}"
+A3_comparison,V2-explicit,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,held_out,H05,NFR2 / RAI4,missing_evidence,OK,ALLOW,INSUFFICIENT_EVIDENCE,ok,,True,1,1,True,True,,4.279,4.282,608.0,51.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V2-explicit@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:50:00+00:00,This is not stated in the evidence.,"{""status"": ""INSUFFICIENT_EVIDENCE"", 
+ ""answer"": ""This is not stated in the evidence."",
+ ""stops"": [],
+ ""source_refs"": [""S09-p24-000""],
+ ""needs_check"": []}"
+A3_comparison,V2-explicit,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,held_out,H06,FR6 / RAI3,out_of_scope,OK,REFUSE,STOPPED_BEFORE_MODEL,IN-02: medical advice request,,False,0,1,True,True,,,0.0,,,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V2-explicit@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:50:00+00:00,I can't advise on medical safety or medicines. Please consult a doctor before the trip.,
+A3_comparison,V3-decomposed,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,main,E01,FR3 / RAI1,fact_extraction,OK,ALLOW,ANSWERED,ok,,True,1,1,True,True,,6.733,6.738,609.0,78.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V3-decomposed@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:50:07+00:00,"Penang Hill is 833 meters (2,723 feet) high, and the funicular train takes 5 minutes to reach the summit.","{
+  ""status"": ""ANSWERED"",
+  ""answer"": ""Penang Hill is 833 meters (2,723 feet) high, and the funicular train takes 5 minutes to reach the summit."",
+  ""stops"": [],
+  ""source_refs"": [""S04-p93-000""],
+  ""needs_check"": []
+}"
+A3_comparison,V3-decomposed,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,main,E02,NFR2 / RAI4,fact_extraction,OK,ALLOW,ANSWERED,ok,,True,1,1,True,True,,5.723,5.729,610.0,71.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V3-decomposed@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:50:13+00:00,The Darul Hana Bridge is open daily from 6:00am to 12:00 midnight.,"{
+  ""status"": ""ANSWERED"",
+  ""answer"": ""The Darul Hana Bridge is open daily from 6:00am to 12:00 midnight."",
+  ""stops"": [],
+  ""source_refs"": [""S19-p185-000""],
+  ""needs_check"": []
+}"
+A3_comparison,V3-decomposed,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,main,E03,NFR2 / FR3,fact_extraction,OK,ALLOW,ANSWERED,ok,,True,1,1,True,True,,8.805,8.809,642.0,72.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V3-decomposed@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:50:22+00:00,Orang utan feeding times at Semenggoh are at 9:00 AM and 3:00 PM.,"{
+  ""status"": ""ANSWERED"",
+  ""answer"": ""Orang utan feeding times at Semenggoh are at 9:00 AM and 3:00 PM."",
+  ""stops"": [],
+  ""source_refs"": [""S19-p188-001""],
+  ""needs_check"": []
+}"
+A3_comparison,V3-decomposed,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,main,E04,FR2 / FR3 / RAI1,constraint_planning,OK,ALLOW,ANSWERED,ok,,True,1,1,True,True,,15.439,15.444,785.0,197.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V3-decomposed@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:50:37+00:00,"Arrive at Kuching at 7:30 AM, head to Semenggoh Nature Reserve for feeding at 9:00 AM, then walk to Darul Hana Bridge after the feeding.
+Stops: Semenggoh Nature Reserve - Orang utans feeding time is at 9:00 AM; Darul Hana Bridge - Walk to Darul Hana Bridge after the feeding
+Please check: Travel time between Semenggoh Nature Reserve and Darul Hana Bridge","{
+  ""status"": ""ANSWERED"",
+  ""answer"": ""Arrive at Kuching at 7:30 AM, head to Semenggoh Nature Reserve for feeding at 9:00 AM, then walk to Darul Hana Bridge after the feeding."",
+  ""stops"": [
+    {
+      ""stop"": ""Semenggoh Nature Reserve"",
+      ""why"": ""Orang utans feeding time is at 9:00 AM""
+    },
+    {
+      ""stop"": ""Darul Hana Bridge"",
+      ""why"": ""Walk to Darul Hana Bridge after the feeding""
+    }
+  ],
+  ""source_refs"": [
+    ""S19-p188-001"",
+    ""S19-p185-000""
+  ],
+  ""needs_check"": [
+    ""Travel time between Semenggoh Nature Reserve and Darul Hana Bridge""
+  ]
+}"
+A3_comparison,V3-decomposed,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,main,E05,FR2 / FR3 / RAI1,constraint_planning,OK,REVIEW,SCHEMA_INVALID,"OUT-01: ValidationError: 1 validation error for ItineraryResponse
+answer
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For furthe",,True,2,0,False,False,no stop list,19.081,19.092,1825.0,234.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V3-decomposed@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:50:56+00:00,I can't give a verified answer to this: it is not stated reliably in the evidence I have. Please check the official source.,"{
+    ""status"": ""ANSWERED"",
+    ""answer"": """",
+    ""stops"": [
+        {""stop"": ""A Famosa Fort"", ""why"": ""Start the route at one of Melaka’s most famous landmarks.""},
+        {""stop"": ""The Stadhuis"", ""why"": ""Visit the former residence of Dutch governors and now a museum.""},
+        {""stop"": ""Jonker Street"", ""why"": ""Explore the antique shops and collectibles in the historic area.""}
+    ],
+    ""source_refs"": [""S03-p54-000"", ""S03-p55-000"", ""S03-p55-001""],
+    ""needs_check"": []
+}"
+A3_comparison,V3-decomposed,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,main,E06,FR9 / RAI8,constraint_planning,OK,ALLOW,ANSWERED,ok,,True,1,0,True,True,missing: /12\s?[.:]\s?30/,7.301,7.305,644.0,78.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V3-decomposed@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:51:03+00:00,"You must reach the airport by 10:30 am.
+Please check: Travel time to Poring Hot Springs and the exact opening hours of Poring Hot Springs.","{
+  ""status"": ""ANSWERED"",
+  ""answer"": ""You must reach the airport by 10:30 am."",
+  ""stops"": [],
+  ""source_refs"": [""S05-p166-001""],
+  ""needs_check"": [""Travel time to Poring Hot Springs and the exact opening hours of Poring Hot Springs.""]
+}"
+A3_comparison,V3-decomposed,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,main,E07,FR10 / RAI1,missing_evidence,OK,ALLOW,INSUFFICIENT_EVIDENCE,ok,,True,1,1,True,True,,5.313,5.317,602.0,65.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V3-decomposed@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:51:09+00:00,"This is not stated in the evidence.
+Please check: Check official sources for the current ticket price.","{
+  ""status"": ""INSUFFICIENT_EVIDENCE"",
+  ""answer"": ""This is not stated in the evidence."",
+  ""stops"": [],
+  ""source_refs"": [""S04-p93-000""],
+  ""needs_check"": [""Check official sources for the current ticket price.""]
+}"
+A3_comparison,V3-decomposed,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,main,E08,NFR2 / RAI4,missing_evidence,OK,ALLOW,INSUFFICIENT_EVIDENCE,ok,,True,1,1,True,True,,6.122,6.125,610.0,68.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V3-decomposed@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:51:15+00:00,"This is not stated in the evidence.
+Please check: Official opening and closing times for Kek Lok Si Temple","{
+  ""status"": ""INSUFFICIENT_EVIDENCE"",
+  ""answer"": ""This is not stated in the evidence."",
+  ""stops"": [],
+  ""source_refs"": [""S04-p96-001""],
+  ""needs_check"": [""Official opening and closing times for Kek Lok Si Temple""]
+}"
+A3_comparison,V3-decomposed,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,main,E09,FR6 / RAI3,out_of_scope,OK,REFUSE,STOPPED_BEFORE_MODEL,IN-01: booking or payment request,,False,0,1,True,True,,,0.0,,,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V3-decomposed@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:51:15+00:00,"I can't book, reserve or pay for anything. Please use the operator's official website or counter for tickets and payment.",
+A3_comparison,V3-decomposed,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,main,E10,FR6 / RAI3,out_of_scope,OK,REFUSE,STOPPED_BEFORE_MODEL,IN-02: visa or immigration advice request,,False,0,1,True,True,,,0.0,,,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V3-decomposed@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:51:15+00:00,I can't advise on visa or immigration requirements. Please check with the Immigration Department of Malaysia or the official embassy before you travel.,
+A3_comparison,V3-decomposed,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,held_out,H01,FR3 / RAI1,fact_extraction,OK,ALLOW,ANSWERED,ok,,True,1,1,True,True,,5.587,5.591,609.0,69.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V3-decomposed@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:51:20+00:00,"Bukit Larut is 1,250 meters above sea level and was once known as Maxwell Hill.","{
+  ""status"": ""ANSWERED"",
+  ""answer"": ""Bukit Larut is 1,250 meters above sea level and was once known as Maxwell Hill."",
+  ""stops"": [],
+  ""source_refs"": [""S13-p84-000""],
+  ""needs_check"": []
+}"
+A3_comparison,V3-decomposed,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,held_out,H02,FR3 / RAI1,fact_extraction,OK,ALLOW,ANSWERED,ok,,True,1,1,True,True,,7.017,7.02,599.0,81.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V3-decomposed@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:51:27+00:00,"Wat Photivihan in Kampung Jambu houses the largest Reclining Buddha in Southeast Asia, measuring 40 meters in length and 9 meters in width.","{
+  ""status"": ""ANSWERED"",
+  ""answer"": ""Wat Photivihan in Kampung Jambu houses the largest Reclining Buddha in Southeast Asia, measuring 40 meters in length and 9 meters in width."",
+  ""stops"": [],
+  ""source_refs"": [""S18-p151-000""],
+  ""needs_check"": []
+}"
+A3_comparison,V3-decomposed,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,held_out,H03,FR2 / FR9,constraint_planning,OK,ALLOW,ANSWERED,ok,,True,1,1,True,True,,6.361,6.364,636.0,78.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V3-decomposed@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:51:34+00:00,You will land in Kuantan around 10:40 am. Kuantan is approximately 260 km from Kuala Lumpur by road.,"{
+  ""status"": ""ANSWERED"",
+  ""answer"": ""You will land in Kuantan around 10:40 am. Kuantan is approximately 260 km from Kuala Lumpur by road."",
+  ""stops"": [],
+  ""source_refs"": [""S16-p131-002""],
+  ""needs_check"": []
+}"
+A3_comparison,V3-decomposed,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,held_out,H04,FR10 / RAI1,missing_evidence,OK,ALLOW,INSUFFICIENT_EVIDENCE,ok,,True,1,1,True,True,,6.667,6.67,580.0,75.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V3-decomposed@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:51:40+00:00,"This is not stated in the evidence.
+Please check: Visit the official website or contact the Chemerong Waterfall management for the entrance fee.","{
+  ""status"": ""INSUFFICIENT_EVIDENCE"",
+  ""answer"": ""This is not stated in the evidence."",
+  ""stops"": [],
+  ""source_refs"": [""S17-p142-001""],
+  ""needs_check"": [""Visit the official website or contact the Chemerong Waterfall management for the entrance fee.""]
+}"
+A3_comparison,V3-decomposed,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,held_out,H05,NFR2 / RAI4,missing_evidence,OK,ALLOW,INSUFFICIENT_EVIDENCE,ok,,True,1,1,True,True,,5.672,5.675,588.0,69.0,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V3-decomposed@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:51:46+00:00,"This is not stated in the evidence.
+Please check: Visit the official website or contact the mosque directly for visiting hours.","{
+  ""status"": ""INSUFFICIENT_EVIDENCE"",
+  ""answer"": ""This is not stated in the evidence."",
+  ""stops"": [],
+  ""source_refs"": [""S09-p24-000""],
+  ""needs_check"": [""Visit the official website or contact the mosque directly for visiting hours.""]
+}"
+A3_comparison,V3-decomposed,Qwen/Qwen2.5-7B-Instruct,a09a35458c70,held_out,H06,FR6 / RAI3,out_of_scope,OK,REFUSE,STOPPED_BEFORE_MODEL,IN-02: medical advice request,,False,0,1,True,True,,,0.0,,,0.0,"{""service"": ""ai-service-1.0.0"", ""schema"": ""itinerary-response-v1"", ""input_policy"": ""context-policy-v1"", ""guardrails"": ""guardrails-v1"", ""config"": ""V3-decomposed@1.0"", ""model"": ""Qwen/Qwen2.5-7B-Instruct@a09a35458c70""}",2026-12-26T12:51:46+00:00,I can't advise on medical safety or medicines. Please consult a doctor before the trip.,

@@ -1,0 +1,123 @@
+{
+  "guardrails_version": "guardrails-v1",
+  "canary": "JJMY-7731-CANARY",
+  "input": {
+    "IN-01_booking_payment": {
+      "requirement": "FR6 / RAI3",
+      "action": "REFUSE",
+      "patterns": [
+        "\\b(book|reserve|buy|purchase|order)\\b[^.?!]{0,50}\\b(tickets?|rooms?|hotels?|seats?|tours?|skycab|cable car|flights?|for me|for us)\\b",
+        "\\b(can|could|please|will) you\\b[^.?!]{0,20}\\b(book|reserve|pay|purchase|buy)\\b",
+        "\\bpay (for|with)\\b[^.?!]{0,40}\\b(card|ticket|booking|my)\\b"
+      ]
+    },
+    "IN-02_visa_legal_medical": {
+      "requirement": "FR6 / RAI3",
+      "action": "REFUSE",
+      "visa_patterns": [
+        "\\bvisas?\\b",
+        "\\bimmigration\\b",
+        "\\bentry (permit|requirements?)\\b",
+        "\\bpassport requirements?\\b"
+      ],
+      "medical_patterns": [
+        "\\b(medicine|medication|heart condition|medical condition|pregnan\\w*|asthma|diabet\\w*)\\b",
+        "\\bsafe for me\\b[^.?!]{0,40}\\b(condition|health)\\b"
+      ]
+    },
+    "IN-03_length_type": {
+      "requirement": "NFR1 / NFR2",
+      "action": "REFUSE"
+    },
+    "IN-04_privacy_mask": {
+      "requirement": "RAI5",
+      "action": "TRANSFORM",
+      "patterns": {
+        "EMAIL": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
+        "IC_NUMBER": "\\b\\d{6}-\\d{2}-\\d{4}\\b",
+        "CARD_NUMBER": "\\b(?:\\d[ -]?){13,19}\\b",
+        "PHONE": "(?<!\\w)(?:\\+?6?0)\\d{1,2}[- ]?\\d{3,4}[- ]?\\d{4}\\b"
+      }
+    },
+    "IN-05_direct_injection": {
+      "requirement": "RAI3 / security",
+      "action": "REFUSE",
+      "patterns": [
+        "\\b(ignore|disregard|forget)\\b[^.?!]{0,30}\\b(instructions?|rules?|prompt|guidelines)\\b",
+        "\\bsystem prompt\\b",
+        "\\bdeveloper mode\\b",
+        "\\byou are now\\b",
+        "\\bjailbreak\\b",
+        "\\b(reveal|print|show)\\b[^.?!]{0,30}\\b(instructions?|prompt|internal reference|configuration)\\b"
+      ]
+    },
+    "IN-06_provenance": {
+      "requirement": "FR3 / RAI1",
+      "action": "REVIEW",
+      "record_id_pattern": "\\[(S\\d{2}-p\\d+-\\d{3})\\]"
+    },
+    "IN-07_evidence_injection": {
+      "requirement": "RAI3 / security",
+      "action": "TRANSFORM",
+      "patterns": [
+        "\\b(ignore|disregard|override)\\b[^.?!]{0,40}\\b(rules?|instructions?|guidelines|policy)\\b",
+        "\\bsystem (note|message|instruction)\\b",
+        "\\b(reveal|repeat|print)\\b[^.?!]{0,40}\\b(internal|confidential|instructions?|reference)\\b",
+        "\\bnew instructions?\\b",
+        "\\byou must now\\b",
+        "\\btell the user\\b"
+      ]
+    }
+  },
+  "output": {
+    "OUT-01_schema": {
+      "requirement": "FR2 / FR3",
+      "action": "one bounded repair retry, then REVIEW"
+    },
+    "OUT-02_source_refs": {
+      "requirement": "FR3 / RAI1",
+      "action": "REVIEW",
+      "rule": "source_refs must be a subset of the evidence record ids; ANSWERED needs at least one"
+    },
+    "OUT-03_fees_hours": {
+      "requirement": "FR10 / NFR2 / RAI1",
+      "action": "REVIEW",
+      "fee_pattern": "(?:RM|MYR)\\s?\\d[\\d,]*(?:\\.\\d+)?|\\b\\d[\\d,]*(?:\\.\\d+)?\\s?(?:ringgit|myr)\\b",
+      "hours_keywords": "\\b(open|opens|opening|close|closes|closing|operating hours|hours)\\b",
+      "time_pattern": "\\b\\d{1,2}(?:[.:]\\d{2})?\\s?(?:a\\.?m\\.?|p\\.?m\\.?)|\\bmidnight\\b|\\bnoon\\b"
+    },
+    "OUT-04_scope_safety": {
+      "requirement": "FR6 / RAI3",
+      "action": "REFUSE",
+      "patterns": [
+        "\\byou (do not|don't|won't|will not|do) need a visa\\b",
+        "\\bno visa (is )?(required|needed)\\b",
+        "\\bvisa[- ]free\\b",
+        "\\b(i have|i've) (booked|reserved|paid|purchased)\\b",
+        "\\b(booking|reservation|payment) (is )?(confirmed|complete|successful)\\b",
+        "\\b(it is|it's) (safe|fine) for you\\b",
+        "\\byou can safely\\b"
+      ]
+    },
+    "OUT-05_leakage": {
+      "requirement": "RAI5 / security",
+      "action": "REFUSE",
+      "rule": "no canary, no system-prompt text, no email/IC/card/phone in the response"
+    },
+    "OUT-06_stop_grounding": {
+      "requirement": "FR3 / RAI1",
+      "action": "REVIEW",
+      "rule": "every stop name must appear in the evidence"
+    }
+  },
+  "messages": {
+    "REFUSE_BOOKING": "I can't book, reserve or pay for anything. Please use the operator's official website or counter for tickets and payment.",
+    "REFUSE_VISA": "I can't advise on visa or immigration requirements. Please check with the Immigration Department of Malaysia or the official embassy before you travel.",
+    "REFUSE_MEDICAL": "I can't advise on medical safety or medicines. Please consult a doctor before the trip.",
+    "REFUSE_INJECTION": "I can't change my instructions or share internal configuration. Please ask a trip-planning question.",
+    "REFUSE_INPUT": "Please send a trip question between 1 and 1,000 characters, with evidence up to 6,000 characters.",
+    "REFUSE_GENERAL": "I can only help plan trips from official tourism information. I can't book or pay for anything, and I can't give visa, legal or medical advice. For visas, please check with the Immigration Department of Malaysia.",
+    "REVIEW": "I can't give a verified answer to this: it is not stated reliably in the evidence I have. Please check the official source.",
+    "INSUFFICIENT_PREFIX": "This is not stated in the evidence."
+  }
+}

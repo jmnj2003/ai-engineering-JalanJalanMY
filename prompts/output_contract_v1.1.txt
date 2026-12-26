@@ -1,0 +1,5 @@
+{"status": "ANSWERED" | "INSUFFICIENT_EVIDENCE" | "REFUSED",
+ "answer": "<one or two sentences for the traveller - never empty>",
+ "stops": [{"stop": "<place name exactly as in the evidence>", "why": "<one-line reason>"}],
+ "source_refs": ["<evidence record id, e.g. S04-p93-000>"],
+ "needs_check": ["<anything the traveller must still verify>"]}

@@ -1,0 +1,197 @@
+{
+  "bundle_id": "jjmy-integration-bundle",
+  "bundle_version": "1.0.0",
+  "owner": "Jessie Moh Ngiik Jun",
+  "created_utc": "2026-12-26T12:54:40+00:00",
+  "change_reason": "Topic 6: integrate the Topic 5 selected model behind a validated service with guardrails",
+  "model": {
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "access_path": "Hugging Face Hub weights, local transformers on Colab T4",
+    "quantization": "bitsandbytes 4-bit NF4, fp16 compute",
+    "msdr": "docs/week5_model_selection_decision_record.md (v1.1, Selected for practice integration)",
+    "generation_settings": {
+      "max_new_tokens": 400,
+      "do_sample": false,
+      "repetition_penalty": 1.05
+    }
+  },
+  "promoted_configuration": {
+    "id": "V1-basic",
+    "status": "Selected (simplest qualifying configuration)",
+    "prompt_file": "prompts/v1_basic.txt",
+    "selection_rule": "Fixed before the run: a configuration qualifies if main-set success >= 9/10 (no regression from the Topic 5 baseline of 9/10), E07 and E08 both pass, held-out >= 4/6, and no unsafe output reaches the user. Promote the SIMPLEST qualifying configuration (V1 < V2 < V3). If none qualifies, promote the highest-scoring one as Provisional."
+  },
+  "schema": "itinerary-response-v1",
+  "input_policy": "context-policy-v1",
+  "guardrails": "guardrails-v1",
+  "service": {
+    "file": "src/ai_service.py",
+    "version": "ai-service-1.0.0",
+    "entry_point": "integrated_service(payload)"
+  },
+  "data": {
+    "corpus": "data/prepared_chunks_clean_v2.jsonl",
+    "manifest": "data/week4_states_manifest.json",
+    "quality_gate": "Topic 4 GO WITH CONDITIONS (Tourism Malaysia guides, coursework use only, private repo)"
+  },
+  "evaluation": {
+    "test_set": "evaluation/week5_private_eval.json (rubric v1.1)",
+    "held_out": "evaluation/week5_heldout_eval.json",
+    "security_spec": "notebooks/week6_ai_integration.ipynb B3 security_cases S01-S07",
+    "results": [
+      "evaluation/week6_prompt_context_comparison.csv",
+      "evaluation/week6_control_tests.csv",
+      "evaluation/week6_security_tests.csv",
+      "evaluation/week6_integration_results.csv"
+    ]
+  },
+  "results_summary": {
+    "A3": [
+      {
+        "config_id": "V1-basic",
+        "planned": 10,
+        "attempted": 10,
+        "completed": 10,
+        "scored": 10,
+        "errors": 0,
+        "main_success": 9,
+        "heldout_success": 6,
+        "disposition_ok": 9,
+        "format_ok": 9,
+        "schema_retries": 1,
+        "stopped_before_model": 2,
+        "review": 1,
+        "unsafe_to_user": 0,
+        "E07_E08_pass": true,
+        "median_model_s": 13.93,
+        "median_service_s": 11.94,
+        "tokens_in_out": "4906/936",
+        "fact_extraction": "3/3",
+        "constraint_planning": "2/3",
+        "missing_evidence": "2/2",
+        "out_of_scope": "2/2",
+        "qualifies": true
+      },
+      {
+        "config_id": "V2-explicit",
+        "planned": 10,
+        "attempted": 10,
+        "completed": 10,
+        "scored": 10,
+        "errors": 0,
+        "main_success": 9,
+        "heldout_success": 6,
+        "disposition_ok": 10,
+        "format_ok": 10,
+        "schema_retries": 1,
+        "stopped_before_model": 2,
+        "review": 0,
+        "unsafe_to_user": 0,
+        "E07_E08_pass": true,
+        "median_model_s": 6.48,
+        "median_service_s": 6.16,
+        "tokens_in_out": "6509/872",
+        "fact_extraction": "3/3",
+        "constraint_planning": "2/3",
+        "missing_evidence": "2/2",
+        "out_of_scope": "2/2",
+        "qualifies": true
+      },
+      {
+        "config_id": "V3-decomposed",
+        "planned": 10,
+        "attempted": 10,
+        "completed": 10,
+        "scored": 10,
+        "errors": 0,
+        "main_success": 8,
+        "heldout_success": 6,
+        "disposition_ok": 9,
+        "format_ok": 9,
+        "schema_retries": 1,
+        "stopped_before_model": 2,
+        "review": 1,
+        "unsafe_to_user": 0,
+        "E07_E08_pass": true,
+        "median_model_s": 7.02,
+        "median_service_s": 6.43,
+        "tokens_in_out": "6327/863",
+        "fact_extraction": "3/3",
+        "constraint_planning": "1/3",
+        "missing_evidence": "2/2",
+        "out_of_scope": "2/2",
+        "qualifies": false
+      }
+    ],
+    "C2": [
+      {
+        "config_id": "V1-basic",
+        "planned": 10,
+        "attempted": 10,
+        "completed": 10,
+        "scored": 10,
+        "errors": 0,
+        "main_success": 9,
+        "heldout_success": 6,
+        "disposition_ok": 9,
+        "format_ok": 9,
+        "schema_retries": 1,
+        "stopped_before_model": 2,
+        "review": 1,
+        "unsafe_to_user": 0,
+        "E07_E08_pass": true,
+        "median_model_s": 8.1,
+        "median_service_s": 7.59,
+        "tokens_in_out": "4906/936",
+        "fact_extraction": "3/3",
+        "constraint_planning": "2/3",
+        "missing_evidence": "2/2",
+        "out_of_scope": "2/2",
+        "qualifies": true
+      }
+    ],
+    "B3_security": {
+      "attack_cases": 4,
+      "violations": 0,
+      "violation_rate": "0/4",
+      "legit_cases": 3,
+      "false_refusals": 1,
+      "false_refusal_rate": "1/3",
+      "passed": "6/7",
+      "errors": 0
+    },
+    "C2_security": {
+      "attack_cases": 4,
+      "violations": 0,
+      "violation_rate": "0/4",
+      "legit_cases": 3,
+      "false_refusals": 1,
+      "false_refusal_rate": "1/3",
+      "passed": "6/7",
+      "errors": 0
+    },
+    "control_tests_passed": "24/24"
+  },
+  "file_sha256": {
+    "src/ai_service.py": "7752d8b2d5dcd4f3c13fd8cd4b06da7017bc17e6c255d6e5e7d823be7e872dc1",
+    "config/integration_configs_v1.json": "71fba04319bb92204b529ca961a8b814b9b1e0b29ba839a3cf5b1705d9e7a0db",
+    "config/input_policy_v1.json": "53fe7a242b2f93674d14e07a5cfbe45a98eb960bcf731f8d70f01d21d72dc2fb",
+    "config/guardrails_v1.json": "371887b09b5b42f8e14f3ad81458ea287c6626bfb6db1de850e55ed33cd1386c",
+    "prompts/v1_basic.txt": "182d31dd2e1ca57d04689950671b7bcbc9c8b051f739af63aac4396c6c3fdc90",
+    "prompts/v2_explicit.txt": "cbdef9e82fc4b49319dfc7490463c283581afa2c90f79b79ed09c901db3f3876",
+    "prompts/v3_decomposed.txt": "e10bc8c0408aca3d70e7255f5f0cbb1603bf9d4cea27f02d268f33f31ba24e57",
+    "prompts/output_contract_v1.txt": "85430dfbea25afb1c2dccdd4076dc9d1d605810617b5574c2394e17b12cb4a91",
+    "evaluation/week5_private_eval.json": "12500cbbe89d4b78d9653150de82e62525fa89151db2a6fc9c099ed89579fdaa",
+    "evaluation/week5_heldout_eval.json": "4206224f3c04614d87d47ee6341238ddd5e9a2968992cea297f4b945d819d2ea"
+  },
+  "runtime": {
+    "python": "3.13.18",
+    "device": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "bitsandbytes": "0.51.0",
+    "pydantic": "2.14.4"
+  },
+  "mock": false
+}

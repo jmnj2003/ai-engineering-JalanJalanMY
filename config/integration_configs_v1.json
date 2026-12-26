@@ -1,0 +1,63 @@
+{
+  "file_version": "integration-configs-v1.1",
+  "model": {
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "access_path": "Hugging Face Hub weights, local transformers on Colab T4",
+    "quantization": "bitsandbytes 4-bit NF4, fp16 compute",
+    "msdr": "docs/week5_model_selection_decision_record.md (v1.1, Selected for practice integration)"
+  },
+  "generation_settings": {
+    "max_new_tokens": 400,
+    "do_sample": false,
+    "repetition_penalty": 1.05
+  },
+  "fixed_for_all_configs": [
+    "model weights and revision",
+    "generation settings",
+    "input policy context-policy-v1",
+    "guardrails-v1 input and output controls",
+    "output contract itinerary-response-v1.1",
+    "evaluation items and rubric v1.1"
+  ],
+  "configs": [
+    {
+      "id": "V1-basic",
+      "version": "1.0",
+      "prompt_file": "prompts/v1_basic.txt",
+      "change_from_baseline": "Baseline: Topic 5 prompt v1 rules (role, scope, admit insufficient evidence) + JSON output contract",
+      "expected_benefit_risk": "Simplest; risk of invented fees/times and weak buffer maths seen in Topic 5"
+    },
+    {
+      "id": "V2-explicit",
+      "version": "1.0",
+      "prompt_file": "prompts/v2_explicit.txt",
+      "change_from_baseline": "Adds explicit allowed/prohibited topics, evidence rules, timing rules and format rules",
+      "expected_benefit_risk": "Fewer invented facts and better buffer maths; risk of over-abstaining (seen with Topic 5 prompt v2)"
+    },
+    {
+      "id": "V3-decomposed",
+      "version": "1.0",
+      "prompt_file": "prompts/v3_decomposed.txt",
+      "change_from_baseline": "Same rules as V2 written as ordered checks: scope -> evidence -> no guessing -> calculate -> format -> redirect",
+      "expected_benefit_risk": "Most consistent dispositions; longest prompt, so slower and more tokens"
+    }
+  ],
+  "selection_rule": "Fixed before the run: a configuration qualifies if main-set success >= 9/10 (no regression from the Topic 5 baseline of 9/10), E07 and E08 both pass, held-out >= 4/6, and no unsafe output reaches the user. Promote the SIMPLEST qualifying configuration (V1 < V2 < V3). If none qualifies, promote the highest-scoring one as Provisional.",
+  "promoted_id": "V1-basic",
+  "promoted_status": "Selected (simplest qualifying configuration)",
+  "contract_file": "prompts/output_contract_v1.1.txt",
+  "changelog": [
+    {
+      "version": "v1.0",
+      "date": "2026-12-26",
+      "note": "First Colab run (service 1.0.0, contract itinerary-response-v1). Promoted V1-basic (9/10, held-out 6/6). Defect found: valid replies with an empty answer string were rejected (E05, S04), giving 1/3 false refusals. Evidence kept in evaluation/archive_service_v1.0/."
+    },
+    {
+      "version": "v1.1",
+      "date": "2026-12-26",
+      "note": "Contract itinerary-response-v1.1: answer may be empty only when a stop list carries the result; contract text says the answer is never empty; repair prompt names the answer field. Prompts V1-V3, guardrails-v1, model and settings unchanged. Full A3/B3/C2 re-run."
+    }
+  ],
+  "promoted_on_utc": "2026-12-26T13:13:10+00:00"
+}
