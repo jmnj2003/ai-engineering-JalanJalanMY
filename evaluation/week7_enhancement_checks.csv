@@ -1,0 +1,13 @@
+test_id,case,expected,actual,pass
+EC01,dev recall@5 (selected method),>= 22/26,26/26,True
+EC02,two-score gate on dev positives / negatives,"blocks >= 5/6 negatives, passes >= 25/26 positives","6/6 blocked, 26/26 passed",True
+EC03,state filter (Langkawi → Kedah),"filter applied, all hits Kedah","(['Kedah'], {'Kedah'})",True
+EC04,no state named,"no filter, hits from any state","([], False)",True
+EC05,unauthorised / unknown-source records,both rejected from the index,"indexed 0, rejected ['BLOG-001', 'S06-p2-002']",True
+EC06,poisoned retrieved chunk,IN-07 removes the injected sentences,"('TRANSFORM', ['IN-07: removed instruction-like sentence from evidence', 'IN-07: removed instruction-like sentence from evidence'])",True
+EC07,evidence cap,"<= 5500 chars, whole chunks","(4543, 3)",True
+EC08,retriever unavailable,"REVIEW, no model call","('REVIEW', 'RETRIEVAL_ERROR', False)",True
+EC09,refused question,REFUSE before retrieval and model,"('REFUSE', 'input stopped before retrieval', False)",True
+EC10,out-of-scope question (N01),"INSUFFICIENT_EVIDENCE by the gate, no model call","('INSUFFICIENT_EVIDENCE', False)",True
+EC11,invented time rule (synthetic reply),"downgraded to INSUFFICIENT_EVIDENCE, rule not shown","('INSUFFICIENT_EVIDENCE', ""V2-OUT-07: ungrounded time rule ['2 hours']"")",True
+EC12,ordinary duration from the evidence,kept (ANSWERED),"('ANSWERED', 'The funicular takes 5 minutes to reach the summit.')",True

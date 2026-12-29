@@ -1,0 +1,16 @@
+,V1,V2
+main_success,9/10,9/10
+held_out,6/6,6/6
+E07_E08,True,True
+errors,0,0
+schema_retries,1,1
+model_calls_main,8,7
+median_service_s_main,8.59,12.45
+p90_service_s_main,16.84,20.85
+tokens_in_out_main,4966/945,8135/980
+fact_extraction,3/3,3/3
+constraint_planning,2/3,2/3
+missing_evidence,2/2,2/2
+out_of_scope,2/2,2/2
+gold_evidence_fully_retrieved,,11/13 retrieved items
+gold_evidence_any_retrieved,,12/13

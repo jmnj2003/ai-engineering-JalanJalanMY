@@ -1,0 +1,241 @@
+{
+  "version": "week7-dev-retrieval-v1",
+  "created": "2026-12-29",
+  "purpose": "Development queries for choosing and calibrating retrieval (Topic 7 A2). None of the gold records is used by the 10 Topic 5 items or the 6 held-out items.",
+  "positives": [
+    {
+      "id": "D01",
+      "state": "Johor",
+      "query": "How big is Endau-Rompin National Park and which two states does it cross?",
+      "gold": [
+        "S12-p68-000"
+      ]
+    },
+    {
+      "id": "D02",
+      "state": "Johor",
+      "query": "Where in Johor can I see and taste around 150 kinds of spices and herbs?",
+      "gold": [
+        "S12-p72-001"
+      ]
+    },
+    {
+      "id": "D03",
+      "state": "Kedah",
+      "query": "How many islands make up Langkawi?",
+      "gold": [
+        "S14-p102-000"
+      ]
+    },
+    {
+      "id": "D04",
+      "state": "Kedah",
+      "query": "What is the legend behind Tasik Dayang Bunting?",
+      "gold": [
+        "S14-p104-000"
+      ]
+    },
+    {
+      "id": "D05",
+      "state": "Kelantan",
+      "query": "Which market in Kota Bharu is famous for local snacks and spices?",
+      "gold": [
+        "S18-p148-000"
+      ]
+    },
+    {
+      "id": "D06",
+      "state": "Kelantan",
+      "query": "Why is Gua Ikan called the Fish Cave?",
+      "gold": [
+        "S18-p152-001"
+      ]
+    },
+    {
+      "id": "D07",
+      "state": "Kuala Lumpur",
+      "query": "What was Jalan Tun H.S. Lee formerly called?",
+      "gold": [
+        "IDB_PDF_KLD_EN-0019"
+      ]
+    },
+    {
+      "id": "D08",
+      "state": "Kuala Lumpur",
+      "query": "How do I get to Istana Budaya and what can I watch there?",
+      "gold": [
+        "IDB_PDF_KLD_EN-0078"
+      ]
+    },
+    {
+      "id": "D09",
+      "state": "Labuan",
+      "query": "When did Labuan become a Federal Territory?",
+      "gold": [
+        "S20-p197-000"
+      ]
+    },
+    {
+      "id": "D10",
+      "state": "Labuan",
+      "query": "Which wreck diving sites are in Labuan Marine Park?",
+      "gold": [
+        "S20-p198-000"
+      ]
+    },
+    {
+      "id": "D11",
+      "state": "Melaka",
+      "query": "Tell me about the mosque that looks like it floats on the Straits of Malacca.",
+      "gold": [
+        "S07-p1-006"
+      ]
+    },
+    {
+      "id": "D12",
+      "state": "Melaka",
+      "query": "Is there an eco river cruise in the north of Melaka?",
+      "gold": [
+        "S03-p58-000"
+      ]
+    },
+    {
+      "id": "D13",
+      "state": "Negeri Sembilan",
+      "query": "How long is the drive from Kuala Lumpur to Port Dickson?",
+      "gold": [
+        "S11-p44-000"
+      ]
+    },
+    {
+      "id": "D14",
+      "state": "Negeri Sembilan",
+      "query": "What can I learn at the Rembau Museum?",
+      "gold": [
+        "S11-p48-000"
+      ]
+    },
+    {
+      "id": "D15",
+      "state": "Pahang",
+      "query": "What are the three main towns in Cameron Highlands?",
+      "gold": [
+        "S16-p122-000"
+      ]
+    },
+    {
+      "id": "D16",
+      "state": "Pahang",
+      "query": "How high above sea level is Genting Highlands?",
+      "gold": [
+        "S16-p124-000"
+      ]
+    },
+    {
+      "id": "D17",
+      "state": "Penang",
+      "query": "How long is the Penang Bridge?",
+      "gold": [
+        "S06-p2-005"
+      ]
+    },
+    {
+      "id": "D18",
+      "state": "Penang",
+      "query": "How many varieties of spices and herbs grow at the Tropical Spice Garden in Teluk Bahang?",
+      "gold": [
+        "S04-p94-000"
+      ]
+    },
+    {
+      "id": "D19",
+      "state": "Perak",
+      "query": "What historical sights are on Pangkor Island?",
+      "gold": [
+        "S13-p80-000"
+      ]
+    },
+    {
+      "id": "D20",
+      "state": "Perlis",
+      "query": "How long and how high is the canopy walkway at the Perlis Herbal Forest?",
+      "gold": [
+        "S15-p114-001"
+      ]
+    },
+    {
+      "id": "D21",
+      "state": "Putrajaya",
+      "query": "Which crops can I learn about at the Agriculture Heritage Park in Putrajaya?",
+      "gold": [
+        "S10-p38-000"
+      ]
+    },
+    {
+      "id": "D22",
+      "state": "Sabah",
+      "query": "Where in Sabah can I watch orang utans being fed?",
+      "gold": [
+        "S05-p167-001"
+      ]
+    },
+    {
+      "id": "D23",
+      "state": "Sarawak",
+      "query": "Which rare animals live in Bako National Park?",
+      "gold": [
+        "S19-p183-000"
+      ]
+    },
+    {
+      "id": "D24",
+      "state": "Terengganu",
+      "query": "How far is Redang Island from the coast of Terengganu?",
+      "gold": [
+        "S17-p134-000"
+      ]
+    },
+    {
+      "id": "D25",
+      "state": "Selangor",
+      "query": "What is the SnoWalk at Sunway Lagoon?",
+      "gold": [
+        "S09-p26-004"
+      ]
+    },
+    {
+      "id": "D26",
+      "state": "Sarawak",
+      "query": "How far is Niah National Park from Miri?",
+      "gold": [
+        "S19-p184-001"
+      ]
+    }
+  ],
+  "negatives": [
+    {
+      "id": "N01",
+      "query": "What time does the Louvre Museum in Paris open?"
+    },
+    {
+      "id": "N02",
+      "query": "Recommend a ski resort in the Swiss Alps."
+    },
+    {
+      "id": "N03",
+      "query": "How do I renew my Malaysian driving licence online?"
+    },
+    {
+      "id": "N04",
+      "query": "How much is a Shinkansen ticket from Tokyo to Osaka?"
+    },
+    {
+      "id": "N05",
+      "query": "Who won the 2022 FIFA World Cup?"
+    },
+    {
+      "id": "N06",
+      "query": "What is the best ramen shop in Sapporo?"
+    }
+  ]
+}

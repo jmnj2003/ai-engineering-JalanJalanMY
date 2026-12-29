@@ -35,7 +35,7 @@ Tourists planning a 1–5 day leisure trip in Malaysia, within one state or acro
 Preference Agent asks only for missing details
    (state(s), days, budget, transport, interests, group, pace, accessibility/food needs)
    → confirms trip summary with the user
-   → Retrieve attractions from official sources (RAG / vector store)
+   → Retrieve attractions from official sources (RAG: BM25 + bge-small gate over corpus v2, Week 7)
    → LLM drafts day-by-day plan            ← integrated AI service (Week 6): input checks → model → JSON validation → output checks
    → Constraint checker: opening hours + budget + Google Maps travel time
    → Invalid? regenerate  |  Valid? show itinerary with sources + "last checked" dates
@@ -57,7 +57,7 @@ Preference Agent asks only for missing details
 ```
 docs/        scope, requirements, architecture, data reports, MSDR, integration report
 data/        prepared chunks + manifests (raw source PDFs stay local only)
-src/         application code — ai_service.py (Week 6 integrated AI service)
+src/         ai_service.py (V1, Week 6), ai_service_v2.py + retriever.py (V2 RAG), trip_workflow.py (Week 7)
 config/      input policy, guardrails, integration configs and version bundle
 prompts/     system prompts (V1–V3) and the output contract
 notebooks/   Colab notebooks (from Week 3)
@@ -74,6 +74,7 @@ evaluation/  evaluation sets, results, security and control tests
 | W4b | State expansion — all 13 states + 3 federal territories → **corpus v2, 895 reviewed chunks** (6 near-duplicates removed, 2 tagged) | [notebook](notebooks/week4_state_expansion.ipynb), [manifest](data/week4_states_manifest.json), [coverage by state](docs/week4_coverage_by_state.png), [validation failures](docs/week4_states_validation_failures.csv), [quarantine log](docs/week4_states_quarantine_log.csv), [duplicate review](docs/week4_states_duplicate_review.csv) | ✅ |
 | W5 | Model selection — 5 candidates, 2 evaluation rounds; **Qwen2.5-7B-Instruct (4-bit) selected**, 9/10 + held-out 6/6 | [MSDR](docs/week5_model_selection_decision_record.md) ([PDF](docs/week5_model_selection_decision_record.pdf)), [eval set](evaluation/week5_private_eval.json), [held-out](evaluation/week5_heldout_eval.json), [round 1](notebooks/week5_model_selection.ipynb), [round 2](notebooks/week5_model_selection_round2.ipynb) | ✅ |
 | W6 | AI integration — structured output, guardrails, security tests; **service v1.1 accepted for practice integration** | [report](docs/week6_integration_report.md) ([PDF](docs/week6_integration_report.pdf)), [service](src/ai_service.py), [notebook](notebooks/week6_ai_integration.ipynb), [bundle](config/integration_bundle_v1.json) | ✅ |
+| W7 | Enhancement V1 → V2 — **RAG over corpus v2** (BM25 + two-score gate) and a bounded trip workflow with an airport-buffer tool; V2 9/10 + 6/6 with question only | [V2 report](docs/week7_v2_report.md) ([PDF](docs/week7_v2_report.pdf)), [V2 service](src/ai_service_v2.py), [retriever](src/retriever.py), [workflow](src/trip_workflow.py), [notebook](notebooks/week7_ai_enhancement.ipynb), [bundle](config/integration_bundle_v2.json) | ✅ |
 
 > **Corpus for later topics:** Topic 7 onwards uses the reviewed all-states corpus — `data/prepared_chunks_clean_v2.jsonl` + `data/chunks_clean_v2.pkl` (895 chunks, manifest `data/week4_states_manifest.json`) — **not** the 247-chunk Topic 4 corpus or the original Topic 3 output in `data/processed/`.
 
@@ -115,4 +116,22 @@ evaluation/  evaluation sets, results, security and control tests
   5. The IN-02 keyword rule would refuse "Visa card" questions.
 - **Next milestone:** guardrails-v1.1 and the RAI8 buffer checker, then Topic 7 retrieval over corpus v2 with indirect-injection re-tests.
 
-**How to run the notebooks:** open them in Colab → T4 GPU → upload the files each notebook asks for → Run all. No API keys are used. Keep this repository private: the evaluation files and results contain ground truth and model outputs.
+## Topic 7 — Enhancement (V1 → V2)
+
+- **Enhancement:** retrieval-augmented generation, so the traveller asks a question and V2 finds the official evidence itself (V1 needed hand-pasted evidence). Plus a bounded stateful trip workflow with one allowlisted tool, `latest_airport_arrival` (90 minutes before a domestic flight, RAI8).
+- **Components:** [src/ai_service_v2.py](src/ai_service_v2.py) (ai-service-2.1.0) · [src/retriever.py](src/retriever.py) · [config/rag_config_v1.json](config/rag_config_v1.json) (rag-config-v1.1: BM25, top-5, state filter, two-score gate with the local BAAI/bge-small-en-v1.5, MIT) · [src/trip_workflow.py](src/trip_workflow.py) (trip-workflow-1.1.0). V1 ([src/ai_service.py](src/ai_service.py)) is unchanged.
+- **Report:** [docs/week7_v2_report.md](docs/week7_v2_report.md) ([PDF](docs/week7_v2_report.pdf)) · runner [notebooks/week7_ai_enhancement.ipynb](notebooks/week7_ai_enhancement.ipynb) · [bundle 2.1.0](config/integration_bundle_v2.json)
+- **Evidence:** [dev retrieval](evaluation/week7_retrieval_dev_summary.csv) · [enhancement checks](evaluation/week7_enhancement_checks.csv) · [V1–V2 results](evaluation/week7_v2_results.csv) · [summary](evaluation/week7_v1_v2_summary.csv) · [workflow tests](evaluation/week7_workflow_tests.csv) · run 1 in the [archive](evaluation/archive_v2.0.0/)
+- **Status:** Ready for further development.
+  - Dev recall@5 26/26; the gate passes 26/26 real questions and blocks 6/6 off-topic ones.
+  - V2 (question only) scores 9/10 and 6/6, the same as V1 with oracle evidence.
+  - Security: violations 0/4, false refusals 0/3, invented time rules 0/7.
+  - 12/12 enhancement checks, 7/7 failure tests and 9/9 workflow tests pass.
+- **Trade-offs / unresolved:**
+  1. The two-score gate is tight and over-blocks some broad questions ("What can I do at Taman Negara?", E08).
+  2. V2 median / p90 latency is 12.5 / 20.9 s per call, against V1's 8.6 / 16.8 s, because retrieved evidence makes prompts longer.
+  3. E05 multi-stop routes include stops outside the rubric list.
+  4. The Topic 6 guardrail items are still open.
+- **Next milestone:** recalibrate the gate with broad in-scope questions, shorter evidence for single-fact questions, then the Topic 8 evaluation.
+
+**How to run the notebooks:** open them in Colab → T4 GPU → upload the files each notebook asks for (Topic 7 also needs `data/prepared_chunks_clean_v2.jsonl`) → Run all. No API keys are used. Keep this repository private: the evaluation files and results contain ground truth and model outputs.

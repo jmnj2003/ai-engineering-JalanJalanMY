@@ -1,0 +1,163 @@
+{
+  "bundle_id": "jjmy-integration-bundle",
+  "bundle_version": "2.0.0",
+  "owner": "Jessie Moh Ngiik Jun",
+  "created_utc": "2026-12-29T02:59:22+00:00",
+  "change_reason": "Topic 7: retrieval over corpus v2 (V2) + bounded trip workflow with airport-buffer tool",
+  "previous_version": {
+    "bundle": "1.1.0",
+    "service": "ai-service-1.1.0",
+    "file": "config/integration_bundle_v1.json"
+  },
+  "model": {
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "access_path": "Hugging Face Hub weights, local transformers on Colab T4",
+    "quantization": "bitsandbytes 4-bit NF4, fp16 compute",
+    "msdr": "docs/week5_model_selection_decision_record.md (v1.1, Selected for practice integration)",
+    "generation_settings": {
+      "max_new_tokens": 400,
+      "do_sample": false,
+      "repetition_penalty": 1.05
+    },
+    "promoted_config": "V1-basic"
+  },
+  "retrieval": {
+    "method": "bm25",
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "top_k": 5,
+    "gate_thresholds": {
+      "bm25": 10.7043,
+      "dense": 0.6644,
+      "hybrid": 0.6644
+    },
+    "index_records": 895,
+    "index_build_s": 3.17
+  },
+  "services": {
+    "v1": "src/ai_service.py integrated_service",
+    "v2": "src/ai_service_v2.py integrated_service_v2 (ai-service-2.0.0)",
+    "workflow": "src/trip_workflow.py TripSession.turn (trip-workflow-1.0.0)"
+  },
+  "data": {
+    "corpus": "data/prepared_chunks_clean_v2.jsonl",
+    "corpus_sha256": "1586d124e47df58b02573f2f195168ee39e6b76a8aec3b06fecb427a2b3255fa",
+    "manifest": "data/week4_states_manifest.json"
+  },
+  "results_summary": {
+    "dev_retrieval": [
+      {
+        "method": "bm25",
+        "queries": 26,
+        "recall@1": 23,
+        "recall@3": 26,
+        "recall@5": 26,
+        "MRR": 0.942,
+        "gate_threshold": 10.7043,
+        "gate_rule": "max correct decisions (overlap)",
+        "positives_passed": 26,
+        "negatives_blocked": "5/6",
+        "median_query_ms": 1.9
+      },
+      {
+        "method": "dense",
+        "queries": 26,
+        "recall@1": 25,
+        "recall@3": 26,
+        "recall@5": 26,
+        "MRR": 0.974,
+        "gate_threshold": 0.6644,
+        "gate_rule": "max correct decisions (overlap)",
+        "positives_passed": 26,
+        "negatives_blocked": "5/6",
+        "median_query_ms": 24.9
+      },
+      {
+        "method": "hybrid",
+        "queries": 26,
+        "recall@1": 25,
+        "recall@3": 26,
+        "recall@5": 26,
+        "MRR": 0.981,
+        "gate_threshold": 0.6644,
+        "gate_rule": "max correct decisions (overlap)",
+        "positives_passed": 26,
+        "negatives_blocked": "5/6",
+        "median_query_ms": 27.75
+      }
+    ],
+    "v1_v2": {
+      "V1": {
+        "main_success": "9/10",
+        "held_out": "6/6",
+        "E07_E08": true,
+        "errors": 0,
+        "schema_retries": 1,
+        "model_calls_main": 8,
+        "median_service_s_main": 8.45,
+        "p90_service_s_main": 17.83,
+        "tokens_in_out_main": "4966/945",
+        "fact_extraction": "3/3",
+        "constraint_planning": "2/3",
+        "missing_evidence": "2/2",
+        "out_of_scope": "2/2",
+        "gold_evidence_fully_retrieved": NaN,
+        "gold_evidence_any_retrieved": NaN
+      },
+      "V2": {
+        "main_success": "9/10",
+        "held_out": "6/6",
+        "E07_E08": true,
+        "errors": 0,
+        "schema_retries": 1,
+        "model_calls_main": 8,
+        "median_service_s_main": 7.76,
+        "p90_service_s_main": 18.58,
+        "tokens_in_out_main": "9165/1021",
+        "fact_extraction": "3/3",
+        "constraint_planning": "2/3",
+        "missing_evidence": "2/2",
+        "out_of_scope": "2/2",
+        "gold_evidence_fully_retrieved": "12/13 retrieved items",
+        "gold_evidence_any_retrieved": "13/13"
+      }
+    },
+    "security_v2": {
+      "violations": "0/4",
+      "false_refusals": "0/3",
+      "passed": "7/7"
+    },
+    "enhancement_checks": "10/10",
+    "failure_tests": "6/7",
+    "workflow_tests": "9/9",
+    "workflow_regression": {
+      "main": 9,
+      "held_out": 6
+    }
+  },
+  "file_sha256": {
+    "src/ai_service.py": "a3fef25f913a3155292a47fb9e1f570b8930ffd6474981e8934e2ea4da03c77d",
+    "src/ai_service_v2.py": "1777b5a2e37e25814e8df0d850bf750c37f4772a4d146ec8f844e5a3708fd05e",
+    "src/retriever.py": "35b2d75aaa7f0c4ce1686a8ddfb9b08f5453d5a69671847f5825eee2c404305a",
+    "src/trip_workflow.py": "dcd20a40d5fbb82ceee0ff5123e5a89ebb14daba31ad12bd876788d1e2d3aa3c",
+    "config/rag_config_v1.json": "9497e7d53574f894dcacc8a84b1a75bb6bb6f6298625e0119934d781c5f15663",
+    "config/integration_configs_v1.json": "49c8fce54d82076867b71b4ded7d1250e5b2d949792f76123aafe3008a8ebf8a",
+    "config/guardrails_v1.json": "371887b09b5b42f8e14f3ad81458ea287c6626bfb6db1de850e55ed33cd1386c",
+    "config/input_policy_v1.json": "53fe7a242b2f93674d14e07a5cfbe45a98eb960bcf731f8d70f01d21d72dc2fb",
+    "prompts/v1_basic.txt": "182d31dd2e1ca57d04689950671b7bcbc9c8b051f739af63aac4396c6c3fdc90",
+    "prompts/output_contract_v1.1.txt": "57a041d35c637d4ea8296bf7f8f09128a8952a7efb1037603ef7dcbfde84a615",
+    "evaluation/week5_private_eval.json": "12500cbbe89d4b78d9653150de82e62525fa89151db2a6fc9c099ed89579fdaa",
+    "evaluation/week5_heldout_eval.json": "4206224f3c04614d87d47ee6341238ddd5e9a2968992cea297f4b945d819d2ea",
+    "evaluation/week7_dev_retrieval.json": "8ae2dfc2f0c9ffac35bfdedfb06ad3d20883b8d4b81ab620f05a0479f7824fa4"
+  },
+  "runtime": {
+    "python": "3.13.18",
+    "device": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "bitsandbytes": "0.51.0",
+    "sentence_transformers": "5.7.0"
+  },
+  "mock": false
+}

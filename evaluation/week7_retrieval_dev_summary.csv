@@ -1,0 +1,4 @@
+method,queries,recall@1,recall@3,recall@5,MRR,gate_threshold,gate_rule,positives_passed,negatives_blocked,median_query_ms
+bm25,26,23,26,26,0.942,10.7043,max correct decisions (overlap),26,5/6,30.15
+dense,26,25,26,26,0.974,0.6644,max correct decisions (overlap),26,5/6,91.15
+hybrid,26,25,26,26,0.981,0.6644,max correct decisions (overlap),26,5/6,68.05

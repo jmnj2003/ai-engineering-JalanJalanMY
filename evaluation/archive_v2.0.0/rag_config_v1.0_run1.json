@@ -1,0 +1,206 @@
+{
+  "rag_config_version": "rag-config-v1",
+  "corpus": {
+    "path": "data/prepared_chunks_clean_v2.jsonl",
+    "manifest": "data/week4_states_manifest.json",
+    "expected_chunks": 895,
+    "approved_source_ids": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10",
+      "S11",
+      "S12",
+      "S13",
+      "S14",
+      "S15",
+      "S16",
+      "S17",
+      "S18",
+      "S19",
+      "S20"
+    ],
+    "record_id_pattern": "^(S\\d{2}-p\\d+-\\d{3}|IDB_PDF_KLD_EN-\\d{4})$",
+    "note": "Only reviewed corpus-v2 records from approved sources are indexed (Topic 4 GO WITH CONDITIONS: coursework use, private repo)."
+  },
+  "embedding_model": {
+    "model_id": "BAAI/bge-small-en-v1.5",
+    "licence": "mit",
+    "parameters": "33.4M",
+    "query_prefix": "Represent this sentence for searching relevant passages: ",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "runs": "locally in the Colab session; corpus text is not sent to any service"
+  },
+  "methods": [
+    "bm25",
+    "dense",
+    "hybrid"
+  ],
+  "selected_method": "bm25",
+  "bm25": {
+    "k1": 1.5,
+    "b": 0.75
+  },
+  "hybrid": {
+    "rrf_k": 60,
+    "candidates": 50
+  },
+  "top_k": 5,
+  "max_evidence_chars": 5500,
+  "state_filter": {
+    "enabled": true,
+    "rule": "If exactly one state/territory is named in the question, retrieve only from that state; if that returns nothing, search all states and warn."
+  },
+  "gate": {
+    "thresholds": {
+      "bm25": 10.7043,
+      "dense": 0.6644,
+      "hybrid": 0.6644
+    },
+    "rule": "Calibrated on development queries only: threshold = midpoint between the lowest positive and the highest negative gate score when they separate; otherwise the value that maximises correct decisions. Below the threshold the service returns INSUFFICIENT_EVIDENCE without calling the model."
+  },
+  "selection_rule": "Fixed before the run: choose the method with the highest recall@5 on the 26 development queries; if two are within 1 query of each other, choose the simpler one (bm25 < dense < hybrid).",
+  "gazetteer": {
+    "Johor": [
+      "johor",
+      "johor bahru",
+      "endau",
+      "desaru",
+      "legoland",
+      "iskandar puteri",
+      "muar",
+      "kukup"
+    ],
+    "Kedah": [
+      "kedah",
+      "langkawi",
+      "alor setar",
+      "alor star",
+      "kuah",
+      "lembah bujang",
+      "bukit kayu hitam"
+    ],
+    "Kelantan": [
+      "kelantan",
+      "kota bharu",
+      "gua musang",
+      "tumpat",
+      "pasir mas",
+      "kuala krai"
+    ],
+    "Kuala Lumpur": [
+      "kuala lumpur",
+      "petronas",
+      "klcc",
+      "bukit bintang",
+      "chinatown kl",
+      "istana budaya",
+      "jalan tun h.s. lee",
+      "merdeka square",
+      "kl tower"
+    ],
+    "Labuan": [
+      "labuan"
+    ],
+    "Melaka": [
+      "melaka",
+      "malacca",
+      "jonker",
+      "stadthuys",
+      "a famosa",
+      "famosa"
+    ],
+    "Negeri Sembilan": [
+      "negeri sembilan",
+      "seremban",
+      "port dickson",
+      "rembau",
+      "gunung angsi",
+      "kuala pilah"
+    ],
+    "Pahang": [
+      "pahang",
+      "cameron highlands",
+      "genting",
+      "kuantan",
+      "taman negara",
+      "tioman",
+      "fraser's hill",
+      "bentong"
+    ],
+    "Penang": [
+      "penang",
+      "george town",
+      "georgetown",
+      "teluk bahang",
+      "batu ferringhi",
+      "kek lok si",
+      "penang hill"
+    ],
+    "Perak": [
+      "perak",
+      "ipoh",
+      "pangkor",
+      "taiping",
+      "bukit larut",
+      "kuala kangsar",
+      "teluk intan"
+    ],
+    "Perlis": [
+      "perlis",
+      "kangar",
+      "padang besar",
+      "wang kelian"
+    ],
+    "Putrajaya": [
+      "putrajaya"
+    ],
+    "Sabah": [
+      "sabah",
+      "kota kinabalu",
+      "kinabalu",
+      "sandakan",
+      "sepilok",
+      "poring",
+      "semporna",
+      "tawau",
+      "kudat"
+    ],
+    "Sarawak": [
+      "sarawak",
+      "kuching",
+      "miri",
+      "bako",
+      "niah",
+      "semenggoh",
+      "mulu",
+      "bintulu",
+      "darul hana"
+    ],
+    "Selangor": [
+      "selangor",
+      "shah alam",
+      "klang",
+      "sunway",
+      "sepang",
+      "kuala selangor",
+      "putra heights"
+    ],
+    "Terengganu": [
+      "terengganu",
+      "redang",
+      "kuala terengganu",
+      "perhentian",
+      "besut",
+      "kenyir",
+      "pulau wan man"
+    ]
+  },
+  "selected_on_utc": "2026-12-29T02:51:14+00:00"
+}
